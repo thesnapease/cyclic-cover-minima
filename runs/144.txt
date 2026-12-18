@@ -1,0 +1,25 @@
+7 gap 1 leaves 26166 canonical 11650 pairs 0
+7 gap 2 leaves 26166 canonical 11650 pairs 0
+7 gap 3 leaves 26166 canonical 11650 pairs 0
+7 gap 4 leaves 26166 canonical 11650 pairs 0
+7 gap 6 leaves 26166 canonical 11650 pairs 0
+7 gap 8 leaves 26166 canonical 11650 pairs 0
+7 gap 9 leaves 26166 canonical 11650 pairs 0
+NO COVER 7+6
+8 gap 1 leaves 96662 canonical 37886 pairs 22
+8 gap 2 leaves 96662 canonical 37886 pairs 22
+8 gap 3 leaves 96662 canonical 37886 pairs 22
+8 gap 4 leaves 96662 canonical 37886 pairs 22
+8 gap 6 leaves 96662 canonical 37886 pairs 22
+8 gap 8 leaves 96662 canonical 37886 pairs 22
+8 gap 9 leaves 96662 canonical 37886 pairs 22
+NO COVER 8+5
+9 gap 1 leaves 619317 canonical 207477 pairs 12625
+9 gap 2 leaves 619317 canonical 207477 pairs 12625
+9 gap 3 leaves 619317 canonical 207477 pairs 12625
+9 gap 4 leaves 619317 canonical 207477 pairs 12625
+9 gap 6 leaves 619317 canonical 207477 pairs 12625
+9 gap 8 leaves 619317 canonical 207477 pairs 12625
+NO COVER 9+4
+Excluded by counting
+Excluded by counting

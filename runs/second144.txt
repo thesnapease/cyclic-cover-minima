@@ -1,0 +1,3 @@
+7+6  A=269304  tested pairs=0  no cover
+8+5  A=886656  tested pairs=360  no cover
+9+4  A=4919628  tested pairs=262506  no cover

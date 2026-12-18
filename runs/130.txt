@@ -1,0 +1,4 @@
+7 gap 1 leaves 362538 canonical 119083 pairs 824
+7 gap 5 leaves 362538 canonical 119083 pairs 824
+NO COVER 7+6
+COVER FOUND 0 2 6 22 30 40 72 84 119 45 9 59 71 

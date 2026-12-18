@@ -1,0 +1,8 @@
+7 gap 1 leaves 32194 canonical 13611 pairs 0
+NO COVER 7+6
+8 gap 1 leaves 134794 canonical 40047 pairs 38
+NO COVER 8+5
+9 gap 1 leaves 999951 canonical 180726 pairs 18959
+NO COVER 9+4
+Excluded by counting
+Excluded by counting

@@ -1,0 +1,27 @@
+134 14 active slots, all offsets covered, single meetings 86
+136 14 active slots, all offsets covered, single meetings 98
+138 14 active slots, all offsets covered, single meetings 104
+140 14 active slots, all offsets covered, single meetings 104
+142 14 active slots, all offsets covered, single meetings 110
+144 14 active slots, all offsets covered, single meetings 114
+146 14 active slots, all offsets covered, single meetings 110
+148 14 active slots, all offsets covered, single meetings 114
+164 15 active slots, all offsets covered, single meetings 120
+166 15 active slots, all offsets covered, single meetings 128
+168 15 active slots, all offsets covered, single meetings 136
+170 15 active slots, all offsets covered, single meetings 132
+130 reproduced
+134 reproduced
+136 reproduced
+138 reproduced
+140 reproduced
+142 reproduced
+144 reproduced
+146 reproduced
+148 reproduced
+164 reproduced
+166 reproduced
+168 reproduced
+170 reproduced
+Second 144 check reproduced
+Projection check reproduced

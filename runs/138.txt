@@ -1,0 +1,11 @@
+7 gap 1 leaves 166577 canonical 59493 pairs 4
+7 gap 3 leaves 166577 canonical 59493 pairs 4
+NO COVER 7+6
+8 gap 1 leaves 545342 canonical 155212 pairs 726
+8 gap 3 leaves 545342 canonical 155212 pairs 726
+NO COVER 8+5
+9 gap 1 leaves 2617576 canonical 579333 pairs 128013
+9 gap 3 leaves 2617576 canonical 579333 pairs 128013
+NO COVER 9+4
+Excluded by counting
+Excluded by counting

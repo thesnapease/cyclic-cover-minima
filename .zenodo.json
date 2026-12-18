@@ -1,0 +1,8 @@
+{
+  "title": "Exact minimum cyclic difference cover sizes for 12 periods",
+  "creators": [{"name":"SHAIZI, SAAD"}],
+  "description": "Computer-assisted proofs of exact cyclic difference cover sizes for even periods 134 through 148 and 164 through 170. Includes the manuscript, explicit witnesses, GNU C++17 enumeration programs, Python verification driver, and run transcripts. Two additional checks treat period 144.",
+  "license": "cc-by-4.0",
+  "upload_type": "software",
+  "keywords": ["cyclic difference covers", "difference bases", "combinatorics", "exhaustive enumeration"]
+}

@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{HTML}{045C59}
+\definecolor{ink}{HTML}{152D3D}
+\hypersetup{pdftitle={Exact minimum cyclic difference cover sizes for 12 periods},pdfauthor={SAAD SHAIZI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}CYCLIC DIFFERENCE COVERS}
+\fancyhead[R]{\small\sffamily SAAD SHAIZI}
+\fancyfoot[L]{\footnotesize\sffamily 18 December 2026\quad /\quad CC BY 4.0}
+\fancyfoot[R]{\sffamily\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bin}[1]{\binom{#1}{2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\vspace{6pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\renewcommand{\refname}{\large\sffamily\color{sea}References}
+\raggedbottom
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont Exact minimum cyclic difference cover sizes for 12 periods\par}
+\vspace{6pt}
+{\sffamily\large SAAD SHAIZI\par}
+\vspace{6pt}
+\textbf{Abstract.} We determine the minimum size of a difference cover for twelve even cyclic groups. The minimum is 14 for every even order from 134 to 148 and 15 for every even order from 164 to 170. For each order we give an explicit cover and exclude the next smaller size by exhaustive enumeration. Splitting by parity separates the within-class distance test from a search over relative shifts. For order 144, a separate projection argument rules out every possible multiset of 13 marks modulo 72. The proofs of the lower bounds are computer-assisted.
+
+\heading{1\quad Problem and results}
+Write $C_n=\Z/n\Z$. A difference cover (also called a difference basis) is a set $D\subseteq C_n$ such that $D-D=C_n$. Write $\Delta(C_n)$ for its minimum size. Equivalently, $D\cap(D+t)$ is nonempty for every $t\in C_n$, since $x=y+t$ gives $t=x-y$. A set of size $k$ provides at most $k(k-1)$ nonzero ordered differences.
+
+\begin{theorem}\label{th}
+For the following twelve orders,
+\[
+\Delta(C_n)=\begin{cases}
+14 & n\in\{134,136,138,140,142,144,146,148\},\\
+15 & n\in\{164,166,168,170\}.
+\end{cases}
+\]
+\end{theorem}
+The elementary inequality $k(k-1)\ge n-1$ leaves a gap of one mark in each case. Section 2 supplies the upper bounds. Sections 3--5 justify the enumeration and report its outcome. Section 6 gives two additional checks for 144.
+
+\heading{Prior work and scope}
+Wiedemann computed minima through order 133 \cite{w}. Haanp\"a\"a computed minimum difference covers for Abelian groups through order 127 \cite{h}. Banakh and Gavrylkiv give bounds and a table through order 100 \cite{b}. Savard's Table 4.7 \cite{s} gives examples, including a 15-mark cover at 144.
+
+A public contribution by \texttt{cole-dexter} \cite{d} already supplies a 15-mark cover at 164 and leaves 14 and 15 as possibilities. Our computation excludes 14 there. The projection check at 144 was inspired by the modular lifting approach in \cite{c}. These comparisons identify relevant work without asserting publication priority for any entry.
+
+\newpage
+\heading{2\quad Explicit covers}
+Each row lists residues in increasing order. The last column counts offsets $t$ with $|D\cap(D+t)|=1$. This statistic is specific to the displayed cover.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$n$ & $|D|$ & $D$ & Single\\\midrule
+134 & 14 & 0, 1, 3, 9, 30, 50, 67, 75, 81, 82, 86, 109, 119, 121 & 86\\
+136 & 14 & 0, 1, 2, 15, 23, 24, 27, 30, 50, 56, 61, 66, 118, 119 & 98\\
+138 & 14 & 0, 1, 4, 5, 22, 32, 44, 58, 73, 74, 80, 82, 93, 105 & 104\\
+140 & 14 & 0, 1, 4, 10, 15, 16, 28, 36, 62, 68, 70, 87, 111, 118 & 104\\
+142 & 14 & 0, 1, 2, 5, 13, 14, 20, 36, 46, 52, 73, 76, 101, 130 & 110\\
+144 & 14 & 0, 1, 6, 37, 60, 64, 73, 76, 88, 90, 98, 108, 109, 138 & 114\\
+146 & 14 & 0, 1, 3, 15, 28, 31, 52, 53, 61, 62, 106, 129, 135, 142 & 110\\
+148 & 14 & 0, 1, 2, 6, 14, 17, 35, 37, 44, 63, 85, 95, 109, 110 & 114\\
+164 & 15 & 0, 1, 5, 6, 14, 37, 44, 63, 66, 84, 86, 119, 137, 153, 154 & 120\\
+166 & 15 & 0, 1, 2, 3, 9, 19, 47, 70, 74, 78, 103, 127, 132, 153, 155 & 128\\
+168 & 15 & 0, 1, 3, 13, 21, 42, 47, 49, 53, 69, 84, 93, 107, 126, 151 & 136\\
+170 & 15 & 0, 1, 2, 6, 7, 27, 31, 50, 63, 78, 96, 118, 160, 162, 163 & 132\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Verification.} The following Python test uses the marks in each row. Every row passes. The machine-readable table is in \texttt{schedules.json}.
+\begin{verbatim}
+assert len(D) == len(set(D)) == k
+assert all(0 <= x < n for x in D)
+assert {(x-y) % n for x in D for y in D} == set(range(n))
+\end{verbatim}
+For example, the 182 ordered pairs of distinct marks in the 144 row yield multiplicities $1,2,3,4,5$ at respectively $114,24,2,1,2$ nonzero residues. These sum to 143 residues and the weighted sum is 182. The zero difference has multiplicity 14.
+
+The construction search used simulated annealing, with the number of missing circular distances as its objective. Translation and multiplication by a unit preserve coverage. The upper bounds depend only on the displayed marks, so the heuristic need not be rerun.
+
+\heading{3\quad Reducing the lower bound to two sets}
+Let $k$ now denote the size to exclude, one less than the displayed size. Any cover of smaller size can be enlarged to a $k$-element cover by adjoining arbitrary unused residues. It suffices to exclude size $k$.
+
+Set $n=2H$. After translating by one if necessary, write
+\[
+ D=2A\ \cup\ (2B+1),\qquad A,B\subseteq C_H,\qquad s=|A|\ge h=|B|,\quad s+h=k.
+\]
+The notation $2A$ denotes the image in $C_{2H}$, and similarly for $2B+1$. The sets $A$ and $B$ may intersect in $C_H$.
+
+\newpage
+\heading{3.1\quad Necessary counts and an exact pruning rule}
+For distinct $x,y\in C_H$ define $d(x,y)=\min(|x-y|,H-|x-y|)$ using standard representatives. Set $L=\lfloor H/2\rfloor$ and $P=\bin{s}+\bin{h}$.
+\begin{lemma}\label{split}
+Every cover satisfies $2sh\ge H$ and $P\ge L$. Its nonzero even differences are complete exactly when the union of the within-class distances is $\{1,\ldots,L\}$.
+\end{lemma}
+\begin{proof}
+Each of the $H$ odd residues needs an ordered pair with endpoints of opposite parity, giving the first inequality. Each within-class pair with distance $d$ yields $\pm 2d$ modulo $2H$. These classes up to sign are indexed exactly by $1,\ldots,L$. If $H$ is even the last class has only one member, which still requires one pair. This proves the equivalence and the second inequality.
+\end{proof}
+The program ranges over $\lceil k/2\rceil\le s\le k-2$. A smaller class of size zero or one fails $2sh\ge H$ since $2(k-1)<H$ for all twelve rows. The surviving splits are listed in Section 5.
+
+\textbf{Pruning.} After placing some marks let $p$ count the within-class pairs already formed and let $v$ count their distinct distances. Even if every future pair supplies a new distance, at most $v+P-p$ distances can appear. Discard a branch when
+\[
+ p-v>P-L.
+\]
+The left side never decreases. The implementation starts with budget $P-L$, decrements it on every repeated distance, including repetitions from the same insertion, and rejects only on a negative balance. All pairs in both classes use a common distance mask. No probabilistic assumption enters this test.
+
+\heading{3.2\quad Shortest-gap rotation}
+A translation of $A$ by $c$ is induced by adding $2c$ to $D$, translating both classes. The eventual test of every relative translation of $B$ absorbs its displacement. Order each translate of $A$ as an increasing tuple and choose the lexicographically least. It starts at 0. Its second point is a shortest positive cyclic gap $g$, since rotating the left endpoint of a shorter gap to 0 would give a smaller tuple.
+
+Thus $sg\le H$. For the rotation-only enumeration fix $0,g$, try every integer $1\le g\le\lfloor H/s\rfloor$, and extend in increasing order. If $m$ marks have been placed and the last is $z$, the next point $x$ must satisfy
+\[
+ z+g\le x\le H-(s-m)g .
+\]
+After $x$ there must be $s-m-1$ more gaps and the final return gap to zero. Comparing all rotations at completion breaks ties without losing an orbit. This gives the reduction used in the second search at 144.
+\newpage
+\heading{4\quad The full enumeration}
+\textbf{Affine representatives.} The primary program also permits multiplying all marks by a unit. Every unit $u$ modulo $H$ lifts to a unit modulo $2H$. If $H$ is even the representative is already odd. Otherwise choose the odd one of $u$ and $u+H$. With lift $U$, the map $x\mapsto Ux+2c$ sends $A$ to $uA+c$ and $B$ to $uB+c+(U-1)/2$ modulo $H$. Thus normalizing $A$ is valid when $B$ is subsequently enumerated in full up to translation.
+\begin{lemma}\label{gcd}
+For the lexicographically least increasing tuple in the affine orbit of $A$, the second entry is $g=\min_{x\ne y\in A}\gcd(x-y,H)$.
+\end{lemma}
+\begin{proof}
+Multiplication by a unit preserves the gcd. For a nonzero difference $d$, write $q=\gcd(d,H)$. Choose $u$ inverse to $d/q$ modulo $H/q$. Impose also $u\equiv 1$ modulo each prime dividing $H$ but not $H/q$. The Chinese remainder theorem gives a unit modulo $H$ with $ud\equiv q\pmod H$. Translate the first endpoint to zero. No positive entry smaller than the minimum gcd can occur in such a normalized tuple, and the minimum is attainable.
+\end{proof}
+Consequently the affine search needs only divisors $g$ of $H$ in the preceding range. It rejects any pair with gcd smaller than $g$. At a completed tuple it examines each ordered pair and each unit sending that pair to $0,g$ after translation. Every improving image must start with $0,g$ by Lemma~\ref{gcd}, so comparing the sorted remaining points suffices. During extension, a triple already mapping to $0,g,z$ with $0<z<a_3$ rules out a prefix whose third point is $a_3$. Appending larger marks leaves $a_3$ fixed and cannot remove this smaller image. Testing only some such triples merely prunes less.
+
+\textbf{Anchoring the other class.} If $A$ misses distance $d$, a successful $B$ has an ordered pair of difference $d$. Translate it to contain $0,d$. Enumerate the other $h-2$ points in increasing order over all unused residues, including those below $d$. If no distance is missing, anchor only 0. Translation preserves within-class distances. Restore all relative shifts in the next step.
+
+\textbf{Odd differences.} Write $F=B-A\subseteq C_H$. The residue $2t+1$ has negative indexed by $H-1-t$. For $B+b$ the exact remaining test is
+\[
+ (F+b)\cup(-1-F-b)=C_H \qquad\text{for some } b\in C_H .
+\]
+Reject when $2|F|<H$. Otherwise rotate the two $H$-bit masks in opposite directions for every $b$. This also tests the self-negative odd residue when $H$ is odd. These reductions preserve at least one representative of every possible solution.
+\newpage
+\heading{5\quad Exhaustive results}
+For each period the following table gives all larger-class sizes passing Lemma~\ref{split}. The smaller size is $h=k-s$. Let $N_A$ count normalized larger classes surviving the distance budget. Let $N_{AB}$ count anchored completions that cover all even differences before the odd-difference test. Both columns sum across the indicated splits. Counts refer to enumerated objects, not necessarily distinct affine orbits of full sets.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$n$ & $k$ & $s$ & $N_A$ & $N_{AB}$ & Successful pairs\\\midrule
+134 & 13 & 7, 8, 9 & 893,644 & 272,014 & 0\\
+136 & 13 & 7, 8, 9 & 946,761 & 140,056 & 0\\
+138 & 13 & 7, 8, 9 & 794,038 & 128,743 & 0\\
+140 & 13 & 7, 8, 9 & 617,871 & 55,970 & 0\\
+142 & 13 & 7, 8, 9 & 234,384 & 18,997 & 0\\
+144 & 13 & 7, 8, 9 & 257,013 & 12,647 & 0\\
+146 & 13 & 7, 8 & 16,430 & 4 & 0\\
+148 & 13 & 8 & 4,941 & 0 & 0\\
+164 & 14 & 7, 8, 9 & 1,097,459 & 1,338 & 0\\
+166 & 14 & 7, 8, 9 & 576,721 & 764 & 0\\
+168 & 14 & 7, 8, 9 & 626,793 & 194 & 0\\
+170 & 14 & 7, 8, 9 & 246,375 & 90 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Example at 164.} Here $H=82$, $k=14$ and $L=41$. The splits $7+7$, $8+6$ and $9+5$ give budgets $1,2,5$ respectively. The first two produced no even-complete pair. The third produced 1,338, all rejected by the odd test. A split $10+4$ yields only 80 ordered cross pairs and larger imbalances give fewer. This excludes 14 marks at 164.
+
+\begin{proof}[Computer-assisted proof of Theorem~\ref{th}]
+Every hypothetical smaller cover extends to size $k$. Lemma~\ref{split} places its parity split in the table. After the transformations of Section 4, its larger class occurs in the enumeration, and its smaller class occurs for at least one anchor and relative shift. Every prefix satisfies the distance budget because the putative completion realizes all required distances. The final test must therefore accept. The last column gives a contradiction in every case. The witnesses in Section 2 attain the resulting lower bounds.
+\end{proof}
+
+\textbf{Reproduction.} Run \texttt{python3 verify.py --full} from the repository root. The driver checks all witnesses, compiles \texttt{proof.cpp} with GNU C++17 for each period, checks every split against the counting test and compares the transcripts with \texttt{runs/}. Counters are cumulative within a split, so use the last line before each \texttt{NO COVER}. The run used GCC 14.2.0 and Python 3.12.16. A positive control at $n=130$ recovered a 13-mark cover, checked directly by the driver.
+
+\newpage
+\heading{6\quad Two further checks at 144}
+\textbf{Rotation only.} The program \texttt{crosscheck.cpp} uses Section 3.2 with no multipliers. It counts occurrences of individual distances, anchors at the first missing distance instead of the last, and computes odd distances directly for each shift. Its counts $(N_A,N_{AB})$ are $(269304,0)$, $(886656,360)$ and $(4919628,262506)$ for $s=7,8,9$, respectively. No full cover survived. This check shares the parity argument with the primary search.
+
+\textbf{Projection without symmetry reduction.} For $m\mid144$, let $f_i$ count the marks congruent to $i\pmod m$ for a hypothetical 13-mark cover. Repeated residues are allowed. The ordered pairs of distinct mark indices at projected difference $t$ must satisfy
+\[
+ \sum_{i\in C_m} f_i f_{i+t}-13\,\mathbf{1}_{t=0}
+ \ \ge\ 144/m-\mathbf{1}_{t=0}.
+\]
+Indeed each nonzero residue modulo 144 above $t$ requires a separate pair. The subtraction at zero deletes exactly the diagonal. Reversing pairs lets us check one of $t,-t$.
+
+Start from all $\binom{21}{8}=203490$ weak compositions of 13 into nine parts. To lift from $m$ to $2m$, distribute each $f_i$ in all $f_i+1$ ways between $i$ and $i+m$. Every lifted histogram has a unique parent under summation, so no possible projection is omitted. The program \texttt{Check144.cpp} obtained the following counts.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule $m$ & Histograms checked & Surviving\\\midrule
+9 & 203,490 & 2,637\\
+18 & 2,846,376 & 8,262\\
+36 & 22,359,744 & 6,912\\
+72 & 30,855,168 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+No histogram modulo 72 survives, which alone rules out all 13-mark covers at 144.
+
+{\small\textbf{Disclosure.} OpenAI ChatGPT (Codex) assisted with the search methods, software, computations, literature review and writing. The author reports a separate C++ check of the twelve values. The bundled evidence consists of the reproducible runs described above.\par}
+\begingroup\footnotesize
+\begin{thebibliography}{6}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{w} D. Wiedemann. Cyclic difference covers through 133. \emph{Congressus Numerantium} 90 (1992), 181--185.
+\bibitem{h} H. Haanp\"a\"a. \href{https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html}{Minimum sum and difference covers of Abelian groups}. \emph{J. Integer Seq.} 7 (2004), 04.2.6.
+\bibitem{b} T. Banakh and V. Gavrylkiv. Difference bases in cyclic groups. \href{https://arxiv.org/abs/1702.02631}{arXiv:1702.02631}.
+\bibitem{s} A. Savard. \href{https://adamsavard.com/static/html/UndergradThesis.pdf}{Difference Covers}. Undergraduate thesis, 2015, Table 4.7.
+\bibitem{d} \texttt{cole-dexter}. Verify 15-mark difference covers for five cyclic groups. \url{https://github.com/cole-dexter/research/pull/3}.
+\bibitem{c} \texttt{Crazykimwipe}. Cyclic difference covers, release v1.1.0. \url{https://github.com/Crazykimwipe/cyclic-difference-covers/releases/tag/v1.1.0}.
+\end{thebibliography}\endgroup
+\end{document}

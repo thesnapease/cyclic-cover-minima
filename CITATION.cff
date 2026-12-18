@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the release used for verification."
+title: "Exact minimum cyclic difference cover sizes for 12 periods"
+type: software
+authors:
+  - family-names: SHAIZI
+    given-names: SAAD
+version: "1.0.0"
+license: CC-BY-4.0
+keywords:
+  - cyclic difference covers
+  - combinatorics
+  - exhaustive enumeration

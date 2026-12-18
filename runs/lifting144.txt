@@ -1,0 +1,6 @@
+modulus  tested  passed
+9  203490  2637
+18  2846376  8262
+36  22359744  6912
+72  30855168  0
+All 144 differences covered. Minimum = 14.
